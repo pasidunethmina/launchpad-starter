@@ -24,7 +24,7 @@ spec:
         - name: app
           # The image to run. The part after the colon is the commit it was built from.
           # The pipeline updates this line, so don't edit it by hand.
-          image: ghcr.io/pasidunethmina/launchpad-starter:320bff26f726f2643d2a5805670443b6b2a3ca28
+          image: ghcr.io/pasidunethmina/launchpad-starter:fc048cb3a91a711de05db701203ed7238b731fbf
           ports:
             - name: http
               containerPort: 8080
