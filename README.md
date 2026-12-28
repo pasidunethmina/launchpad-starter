@@ -48,10 +48,13 @@ docker build -t launchpad-starter .
 
 ## What happens on every push
 
-[GitHub Actions](.github/workflows/ci.yml) runs two jobs:
+[GitHub Actions](.github/workflows/ci.yml) runs three jobs, each only if the one before it passed:
 
 1. **test** runs `npm test`. This happens on every branch.
-2. **image** builds the container image and uploads it to GitHub Container Registry. This happens only on `main`, and only if the test passed.
+2. **image** builds the container image and uploads it to GitHub Container Registry. This happens only on `main`.
+3. **deploy** writes the new image version into `k8s/deployment.yaml` and commits it. This happens only on `main`.
+
+[Argo CD](argocd/application.yaml) watches the `k8s` folder and deploys that commit to the Kubernetes cluster. Because the pipeline adds a commit, run `git pull` before you start your next change.
 
 Each image gets two tags:
 
@@ -69,3 +72,5 @@ Each image gets two tags:
 | `package.json` | The app's name, version and commands |
 | `Dockerfile` | The recipe for the container image |
 | `.github/workflows/ci.yml` | The pipeline |
+| `k8s/` | What runs in Kubernetes |
+| `argocd/application.yaml` | Tells Argo CD what to deploy and where |

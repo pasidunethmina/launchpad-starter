@@ -12,6 +12,7 @@ const server = createServer((request, response) => {
   <head><title>LaunchPad starter</title></head>
   <body>
     <h1>Hello from my app!</h1>
+        <p>Deployed automatically by Argo CD</p>
     <p>Running on: ${hostname()}</p>
   </body>
 </html>

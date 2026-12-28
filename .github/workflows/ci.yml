@@ -7,6 +7,10 @@ on: push
 permissions:
   contents: read
 
+# Finish one run per branch before starting the next, so versions deploy in order.
+concurrency:
+  group: ci-${{ github.ref }}
+
 jobs:
   # Job 1: check that the app works.
   test:
@@ -56,3 +60,30 @@ jobs:
           tags: |
             ghcr.io/${{ github.repository }}:${{ github.sha }}
             ghcr.io/${{ github.repository }}:latest
+
+  # Job 3: write the new image version into Git. Argo CD sees the change
+  # and deploys it. Only runs if the image was uploaded.
+  deploy:
+    needs: image
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # allows saving a commit to this repo
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v7
+        with:
+          ref: main
+
+      # A commit made with GITHUB_TOKEN does not start the pipeline again,
+      # so this cannot loop forever.
+      - name: Update the image version in Git
+        run: |
+          sed -i "s|image: ghcr.io/$GITHUB_REPOSITORY:.*|image: ghcr.io/$GITHUB_REPOSITORY:$GITHUB_SHA|" k8s/deployment.yaml
+          if git diff --quiet; then
+            echo "This version is already in Git."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Deploy $GITHUB_SHA"
+          git push
