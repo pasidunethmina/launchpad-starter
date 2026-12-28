@@ -1,0 +1,25 @@
+# An Application tells Argo CD which Git folder to watch and where to deploy it.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: launchpad-starter
+  namespace: argocd # Argo CD looks for Applications in its own namespace
+spec:
+  project: default
+
+  # What to deploy: the k8s folder on the main branch of this repo.
+  source:
+    repoURL: https://github.com/pasidunethmina/launchpad-starter.git
+    targetRevision: main
+    path: k8s
+
+  # Where to deploy it: this same cluster, in the default namespace.
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: default
+
+  # Deploy changes automatically, without anyone clicking a button.
+  syncPolicy:
+    automated:
+      prune: true # remove things from the cluster when they are deleted from Git
+      selfHeal: true # undo changes made directly in the cluster
