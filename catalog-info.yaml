@@ -1,0 +1,17 @@
+# Describes this service to Backstage, which shows it in the catalog.
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: launchpad-starter
+  title: LaunchPad starter
+  description: A tiny web service that is the starting point for LaunchPad services
+  annotations:
+    # Which GitHub repo this service belongs to.
+    github.com/project-slug: pasidunethmina/launchpad-starter
+  links:
+    - url: https://github.com/pasidunethmina/launchpad-starter/actions
+      title: Pipeline runs
+spec:
+  type: service
+  lifecycle: experimental
+  owner: platform-team # a team defined in the portal

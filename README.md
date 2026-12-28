@@ -74,3 +74,4 @@ Each image gets two tags:
 | `.github/workflows/ci.yml` | The pipeline |
 | `k8s/` | What runs in Kubernetes |
 | `argocd/application.yaml` | Tells Argo CD what to deploy and where |
+| `catalog-info.yaml` | Describes the service to Backstage |
