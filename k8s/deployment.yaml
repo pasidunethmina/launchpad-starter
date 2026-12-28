@@ -1,0 +1,41 @@
+# A Deployment tells Kubernetes what to run and how many copies to keep running.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: launchpad-starter
+spec:
+  # Keep two copies (pods) running at all times.
+  replicas: 2
+
+  # Manage the pods that carry this label.
+  selector:
+    matchLabels:
+      app: launchpad-starter
+
+  # The template used to create each pod.
+  template:
+    metadata:
+      labels:
+        app: launchpad-starter
+    spec:
+      containers:
+        - name: app
+          # The image to run. The part after the colon is the commit it was built from.
+          image: ghcr.io/pasidunethmina/launchpad-starter:2a501add961cd82292d0ad09e6661a2f2749087d
+          ports:
+            - name: http
+              containerPort: 8080
+
+          # Only send visitors to a pod once its page loads.
+          readinessProbe:
+            httpGet:
+              path: /
+              port: http
+
+          # Reserve a little CPU and memory, and cap the memory each pod can use.
+          resources:
+            requests:
+              cpu: 25m
+              memory: 64Mi
+            limits:
+              memory: 128Mi
