@@ -8,6 +8,9 @@ metadata:
   annotations:
     # Which GitHub repo this service belongs to.
     github.com/project-slug: pasidunethmina/launchpad-starter
+    # How the portal finds this service in Kubernetes.
+    backstage.io/kubernetes-namespace: default
+    backstage.io/kubernetes-label-selector: app=launchpad-starter
   links:
     - url: https://github.com/pasidunethmina/launchpad-starter/actions
       title: Pipeline runs
