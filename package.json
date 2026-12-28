@@ -1,7 +1,7 @@
 {
-  "name": "hello-app",
+  "name": "launchpad-starter",
   "version": "1.0.0",
-  "description": "A tiny web app used to learn Docker, CI/CD and Kubernetes",
+  "description": "A tiny web service that is the starting point for LaunchPad services",
   "private": true,
   "type": "module",
   "main": "server.js",

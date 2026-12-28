@@ -9,7 +9,7 @@ const server = createServer((request, response) => {
   response.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
   response.end(`<!doctype html>
 <html lang="en">
-  <head><title>Hello app</title></head>
+  <head><title>LaunchPad starter</title></head>
   <body>
     <h1>Hello from my app!</h1>
     <p>Running on: ${hostname()}</p>
