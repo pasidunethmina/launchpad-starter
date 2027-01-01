@@ -75,3 +75,4 @@ Each image gets two tags:
 | `k8s/` | What runs in Kubernetes |
 | `argocd/application.yaml` | Tells Argo CD what to deploy and where |
 | `catalog-info.yaml` | Describes the service to Backstage |
+| `docs/` and `mkdocs.yml` | The docs shown in Backstage |
